@@ -83,7 +83,7 @@ from .cloud_crypto import (
 # still untested. Do not treat the unverified ones as usable.
 REGION_BASE_URLS: dict[str, str] = {
     "EU": "https://rpc-ger.aqara.com/app/v1.0/lumi",  # confirmed from auth4.log
-    "US": "https://rpc-us.aqara.com/app/v1.0/lumi",  # WRONG: nginx 500 (2026-08-14)
+    "US": "https://aiot-rpc-usa.aqara.com/app/v1.0/lumi",  # Aqara-documented US app server
     "CN": "https://rpc.aqara.com/app/v1.0/lumi",  # WRONG: nginx 500 (2026-08-14)
     "KR": "https://rpc-kr.aqara.com/app/v1.0/lumi",  # reaches the app layer (2026-08-14)
     "RU": "https://rpc-ru.aqara.com/app/v1.0/lumi",  # inferred pattern, untested
