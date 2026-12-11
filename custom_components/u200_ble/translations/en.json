@@ -74,13 +74,13 @@
         "description": "How often to connect over Bluetooth and read the access log. Every read costs a little lock battery and, on a shared Bluetooth proxy (e.g. ESPHome), a connection slot.",
         "data": {
           "poll_minutes": "Poll every N minutes",
-          "credential_names_text": "Name mapping (one per line: <slot number>: <name> -- the slot number is the \"credential_slot\" attribute shown on the \"Last access-log event\"/\"Last access-log person\" sensors; blank lines and lines starting with # are ignored)",
+          "credential_names_text": "Name mapping (one per line: slot number: name -- the slot number is the \"credential_slot\" attribute shown on the \"Last access-log event\"/\"Last access-log person\" sensors; blank lines and lines starting with # are ignored)",
           "trigger_lock_entity": "Trigger lock entity (optional) -- pick another integration's lock.* entity (e.g. your Matter integration) for this SAME physical lock. When it turns \"unlocked\", an access-log read is triggered right away instead of waiting for the next regular poll cycle."
         }
       }
     },
     "error": {
-      "invalid_credential_names": "Could not parse the name mapping -- check the \"<slot>: <name>\" format, one per line."
+      "invalid_credential_names": "Could not parse the name mapping -- check the \"slot: name\" format, one per line."
     }
   }
 }

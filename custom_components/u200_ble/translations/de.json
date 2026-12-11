@@ -74,13 +74,13 @@
         "description": "Wie oft über Bluetooth verbunden und das Zugangsprotokoll gelesen wird. Jeder Lesevorgang kostet etwas Akku am Schloss und, bei einem gemeinsam genutzten Bluetooth-Proxy (z. B. ESPHome), einen Verbindungsplatz.",
         "data": {
           "poll_minutes": "Alle N Minuten abfragen",
-          "credential_names_text": "Namenszuordnung (eine Zeile pro Eintrag: <Slot-Nummer>: <Name> -- die Slot-Nummer ist das Attribut \"credential_slot\" der Sensoren \"Last access-log event\"/\"Last access-log person\"; Leerzeilen und Zeilen mit # werden ignoriert)",
+          "credential_names_text": "Namenszuordnung (eine Zeile pro Eintrag: Slot-Nummer: Name -- die Slot-Nummer ist das Attribut \"credential_slot\" der Sensoren \"Last access-log event\"/\"Last access-log person\"; Leerzeilen und Zeilen mit # werden ignoriert)",
           "trigger_lock_entity": "Auslösendes Schloss (optional) -- wähle die lock.*-Entität einer ANDEREN Integration (z. B. deiner Matter-Integration) für DIESES SELBE Schloss. Sobald sie auf \"entsperrt\" wechselt, wird sofort ein Zugangsprotokoll-Lesevorgang ausgelöst, statt auf den nächsten regulären Abfragezyklus zu warten."
         }
       }
     },
     "error": {
-      "invalid_credential_names": "Die Namenszuordnung konnte nicht gelesen werden -- Format \"<Slot>: <Name>\", eine Zeile pro Eintrag."
+      "invalid_credential_names": "Die Namenszuordnung konnte nicht gelesen werden -- Format \"Slot: Name\", eine Zeile pro Eintrag."
     }
   }
 }
