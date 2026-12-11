@@ -358,7 +358,12 @@ def _request_json(
         # Serialize compactly (no spaces) so the body matches the exact bytes
         # the Aqara app signs/sends; okhttp+gson emit `{"deviceId":"..."}`
         # with no space.
-        body_str = json.dumps(payload, separators=(",", ":")) if payload else ""
+        # US server (aiot-rpc-usa) rejects /dev/query with code 106 unless the
+        # body is the literal "{}" (verified live); other regions keep empty.
+        if payload == {} and "aiot-rpc-usa" in url:
+            body_str = "{}"
+        else:
+            body_str = json.dumps(payload, separators=(",", ":")) if payload else ""
         # El Sign SIEMPRE se calcula sobre el PLAINTEXT (body_str), aunque el
         # cuerpo viaje cifrado. Con cifrado x-aes128gcm se envia el BLOB pero
         # se firma el claro. Un body vacio no manda ni siquiera "{}".
