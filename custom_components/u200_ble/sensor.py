@@ -154,12 +154,17 @@ class U200BleLastUnlockPerson(CoordinatorEntity[U200BleCoordinator], SensorEntit
     #: name below rather than a guessed German label, since those aren't
     #: confirmed against the app yet.
     _NON_CREDENTIAL_LABELS: dict[str, str] = {
-        "lock_event": "Verriegelt",
+        "lock_event": "Locked",
+        "open_anti_lock": "Anti-lock opened",
+        "close_anti_lock": "Anti-lock closed",
+        "knob_or_finger_in": "Opened from inside",
+        "lockout_or_finger_up": "Lockout",
+        "lock_exception": "Lock exception",
         # See client.py's _parse_last_unlock_event: a "matter"-labelled
         # entry is now treated as non-credential (is_credential_open=False)
         # because it's a confirmed-spurious, fixed-placeholder-id pair, not
         # a real person-attributed unlock.
-        "matter": "Automatisch (kein zugeordneter Nutzer)",
+        "matter": "Automatic (no assigned user)",
     }
 
     @property
@@ -203,7 +208,7 @@ class U200BleLastUnlockPerson(CoordinatorEntity[U200BleCoordinator], SensorEntit
         automatic = data.credential_names or {}
         if name := automatic.get(str(slot)):
             return name
-        return f"Unzugeordnet (Slot {slot})"
+        return f"Unassigned (slot {slot})"
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
