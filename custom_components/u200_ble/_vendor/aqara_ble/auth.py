@@ -144,6 +144,8 @@ class CloudAuthManager:
             client_id=self.client_id,
             phone_id=self.phone_id,
             area=self.region,
+            country=(self.district or "US").upper(),
+            lang="en",
         )
 
     def get_token(self, *, force_refresh: bool = False) -> str:
